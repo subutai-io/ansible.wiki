@@ -1,8 +1,3 @@
----
-
-
-## subutai_rename
-subutai rename module
 
   * Synopsis
   * Options
