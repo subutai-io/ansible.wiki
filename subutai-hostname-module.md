@@ -1,8 +1,3 @@
----
-
-
-## subutai_hostname
-subutai hostname module
 
   * Synopsis
   * Options
