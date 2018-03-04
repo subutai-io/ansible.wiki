@@ -1,8 +1,3 @@
----
-
-
-## subutai_start
-subutai start module
 
   * Synopsis
   * Options
