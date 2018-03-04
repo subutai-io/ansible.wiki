@@ -1,8 +1,3 @@
----
-
-
-## subutai_map
-subutai map module
 
   * Synopsis
   * Options
