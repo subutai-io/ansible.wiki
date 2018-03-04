@@ -1,8 +1,3 @@
----
-
-
-## subutai_cleanup
-subutai cleanup module
 
   * Synopsis
   * Options
