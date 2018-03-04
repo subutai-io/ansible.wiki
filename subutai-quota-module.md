@@ -1,8 +1,3 @@
----
-
-
-## subutai_quota
-subutai quota module
 
   * Synopsis
   * Options
