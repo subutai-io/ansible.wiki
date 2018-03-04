@@ -1,8 +1,3 @@
----
-
-
-## subutai_backup
-subutai backup module
 
   * Synopsis
   * Options
