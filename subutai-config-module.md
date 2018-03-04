@@ -1,8 +1,3 @@
----
-
-
-## subutai_config
-subutai config module
 
   * Synopsis
   * Options
