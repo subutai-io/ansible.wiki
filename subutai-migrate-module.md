@@ -1,8 +1,3 @@
----
-
-
-## subutai_migrate
-subutai migrate module
 
   * Synopsis
   * Options
