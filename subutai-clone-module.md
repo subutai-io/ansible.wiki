@@ -1,8 +1,3 @@
----
-
-
-## subutai_clone
-subutai clone module
 
   * Synopsis
   * Options
