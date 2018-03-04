@@ -1,8 +1,3 @@
----
-
-
-## subutai_vxlan
-subutai vxlan module
 
   * Synopsis
   * Options
