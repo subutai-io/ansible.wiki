@@ -1,8 +1,3 @@
----
-
-
-## subutai_restore
-subutai restore module
 
   * Synopsis
   * Options
