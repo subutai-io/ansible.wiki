@@ -1,8 +1,3 @@
----
-
-
-## subutai_checkpoint
-subutai checkpoint module
 
   * Synopsis
   * Options
