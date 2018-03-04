@@ -1,8 +1,3 @@
----
-
-
-## subutai_demote
-subutai demote module
 
   * Synopsis
   * Options
