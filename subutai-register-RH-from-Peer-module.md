@@ -1,10 +1,7 @@
----
 
 ### Requirements
 
 * requests
-
-
 
 ## subutai_registerrh
 subutai register RH from Peer module
