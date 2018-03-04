@@ -1,8 +1,3 @@
----
-
-
-## subutai_tunnel
-subutai tunnel module
 
   * Synopsis
   * Options
