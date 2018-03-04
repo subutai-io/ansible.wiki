@@ -1,8 +1,3 @@
----
-
-
-## subutai_p2p
-subutai p2p module
 
   * Synopsis
   * Options
