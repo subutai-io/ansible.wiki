@@ -1,8 +1,3 @@
----
-
-
-## subutai_promote
-subutai promote module
 
   * Synopsis
   * Options
