@@ -1,8 +1,3 @@
----
-
-
-## subutai_stop
-subutai stop module
 
   * Synopsis
   * Options
