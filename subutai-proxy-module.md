@@ -1,8 +1,3 @@
----
-
-
-## subutai_proxy
-subutai proxy module
 
   * Synopsis
   * Options
