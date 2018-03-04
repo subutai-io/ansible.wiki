@@ -1,8 +1,3 @@
----
-
-
-## subutai_destroy
-subutai destroy module
 
   * Synopsis
   * Options
