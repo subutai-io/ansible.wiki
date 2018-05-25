@@ -32,18 +32,18 @@ Subutai container module. This modules manage all life cicle of subutai containe
 | check  |   |  | |  Check for updates without installation.  |
 | name  |   |  | |  Name of container or network.  |
 | sslbackend  |   |  | |  SSL backend in https upstream.  |
-| network  |   |  present  | <ul> <li>tunnel</li>  <li>map</li>  <li>vxlan</li>  <li>p2p</li>  <li>proxy</li> </ul> |  Define network operations, like  Configuring network tunnel for containers in subutai, vxlan tunnels, p2p configurations and network maps.
+| network  |   |  | <ul> <li>tunnel</li>  <li>map</li>  <li>vxlan</li>  <li>proxy</li> </ul> |  Define network operations, like  Configuring network tunnel for containers in subutai, vxlan tunnels, and network maps.
 Subutai VXLAN is network layer built on top of P2P swarms and intended to be environment communication bridges between physically separate hosts. Each Subutai environment has its own separate VXLAN tunnel so all internal network traffic goes through isolated channels, doesn't matter if environment located on single peer or distributed between multiple peers.
-Subutai's p2p command controls and configures the peer-to-peer network structure. The swarm which includes all hosts with same the same swarm hash and secret key. P2P is a base layer for Subutai environment networking. All containers in same environment are connected to each other via VXLAN tunnels and are accesses as if they were in one LAN. It doesn't matter where the containers are physically located.
 The tunnel feature is based on SSH tunnels and works in combination with Subutai Helpers and serves as an easy solution for bypassing NATs. In Subutai, tunnels are used to access the SS management server's web UI from the Bazaar, and open direct connection to containers, etc. There are two types of channels local (default), which is created from destination address to host and global, from destination to Subutai Helper node. Tunnels may also be set to be permanent (default) or temporary (ttl in seconds). The default destination port is 22.
 Subutai tunnels have a continuous state checking mechanism which keeps opened tunnels alive and closes outdated tunnels to keep the system network connections clean. This mechanism may re-create a tunnel if it was dropped unintentionally (system reboot, network interruption, etc.), but newly created tunnels will have different "entrance" address.  |
 | proxy_policy  |   |  | <ul> <li>lb</li>  <li>rr</li>  <li>hash</li> </ul> |  Set load balance policy (rr|lb|hash).  |
 | ipaddr  |   |  | |  IPv4 address, ie 192.168.1.1/24  |
 | cert  |   |  | |  Path to SSL pem certificate for https protocol.  |
 | source  |   |  | |  Set the source for promoting.  |
-| state  |   |  present  | <ul> <li>absent</li>  <li>demote</li>  <li>promote</li>  <li>present</li>  <li>latest</li>  <li>started</li>  <li>stopped</li> </ul> |  Indicates the desired container state are installed.  |
+| state  |   |  present  | <ul> <li>absent</li>  <li>present</li>  <li>latest</li>  <li>started</li>  <li>stopped</li> </ul> |  Indicates the desired container state are installed.  |
 | internal  |   |  | |  Peer's internal socket that should be exposed. Format should be <ip>/<port>  |
 | map_policy  |   |  | <ul> <li>round-robin</li>  <li>least_time</li>  <li>hash</li>  <li>ip_hash</li> </ul> |  Balancing methods (round-robin by default, least_time, hash, ip_hash).  |
+| template  |   |  | |  A flag to specify if changes will affect template or a container  |
 | portrange  |   |  | |  portrange  |
 | vxlan  |   |  | |  Vxlan name.  |
 | remoteip  |   |  | |  Remote IP address.  |
@@ -60,31 +60,22 @@ Subutai tunnels have a continuous state checking mechanism which keeps opened tu
   subutai:
     name: nginx
     state: present
-    become: true
 
 - name: run subutai destroy nginx
   subutai:
     name: nginx
     state: absent
-    become: true
+
+- name: run subutai destroy template nginx
+  subutai:
+    name: nginx
+    state: absent
+    template: true
 
 - name: upgrade nginx
   subutai:
     name: nginx
     state: latest
-    become: true
-
-- name: promote nginx template
-  subutai:
-    state: promote
-    name: nginx
-
-- name: demote nginx template
-  subutai:
-    name: nginx
-    state: demote
-    ipaddr: 192.168.1.1/24
-    vlan: foo
 
 - name: subutai tunnel add 10.10.0.20
   subutai:
@@ -167,32 +158,6 @@ Subutai tunnels have a continuous state checking mechanism which keeps opened tu
     network: vxlan
     state: absent
     vxlan: vxlan1
-
-- name: create p2p instance
-  subutai:
-    network: p2p
-    state: present
-    interface: p2p-net1
-    hash: swarm-12345678-abcd-1234-efgh-123456789012
-    key: 0123456789qwertyu0123456789zxcvbn
-    ttl: 1476870551
-    localPeepIPAddr: 10.220.22.1
-    portrange: 0-65535
-
-- name: update p2p instance
-  subutai:
-    network: p2p
-    state: present
-    interface: p2p-net1
-    hash: swarm-12345678-abcd-1234-efgh-123456789012
-    key: 0123456789qwertyu0123456789zxcvbn
-    ttl: 1476870551
-
-- name: delete p2p instance
-  subutai:
-    network: p2p
-    state: absent
-    hash: swarm-12345678-abcd-1234-efgh-123456789012
 
 - name: add domain example.com to 100 vlan
   subutai:
